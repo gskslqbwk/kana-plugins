@@ -55,6 +55,14 @@ jobs:
           git -C "$THEOS" checkout
           git -C "$THEOS" submodule update --init --depth 1 vendor/logos vendor/include vendor/lib
 
+      - name: Install iOS SDK
+        if: steps.plan.outputs.count != '0'
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/theos/sdks.git /tmp/sdks
+          git -C /tmp/sdks sparse-checkout set iPhoneOS16.5.sdk
+          mkdir -p "$THEOS/sdks"
+          cp -R /tmp/sdks/iPhoneOS16.5.sdk "$THEOS/sdks/"
+
       - name: Build plugins
         if: steps.plan.outputs.count != '0'
         run: ./gradlew --no-daemon packageAllPlugins
