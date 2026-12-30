@@ -63,6 +63,13 @@ jobs:
           mkdir -p "$THEOS/sdks"
           cp -R /tmp/sdks/iPhoneOS16.5.sdk "$THEOS/sdks/"
 
+      - name: Install iOS toolchain
+        if: steps.plan.outputs.count != '0'
+        run: |
+          set -o pipefail
+          mkdir -p "$THEOS/toolchain"
+          curl -fsSL https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-x86_64.tar.xz \
+            | tar -xJf - -C "$THEOS/toolchain/"
       - name: Build plugins
         if: steps.plan.outputs.count != '0'
         run: ./gradlew --no-daemon packageAllPlugins
