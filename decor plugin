@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "id": "com.lisa.mon-cadre",
+  "name": "MonCadre",
+  "description": "Affiche ton propre cadre d'avatar (visible seulement par toi).",
+  "author": "Lisa fan",
+  "version": "1.0.0",
+  "dependencies": { "valenced.api": { "version": ">=1" }, "discord": { "version": "*" } },
+  "dist": { "script": "index.js" }
+}
